@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -131,7 +132,7 @@ Panel {
     onLoadFailed: { root.themeYellow = ""; root.themeGreen = "" }
   }
   Connections {
-    target: Color
+    target: Commons.Color
     function onForegroundChanged() { themeColors.reload() }
   }
 
@@ -323,7 +324,7 @@ Panel {
   Component.onCompleted: root.refresh()
 
   // ------------------------------------------------------------------ IPC
-  IpcHandler {
+  ShellIpc {
     target: "leonavas.astroa50"
 
     function open(): void { root.open() }
